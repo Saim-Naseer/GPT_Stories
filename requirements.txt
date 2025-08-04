@@ -1,0 +1,11 @@
+requests
+fastapi
+pydantic 
+python-dotenv 
+torch 
+groq 
+sentence-transformers 
+qdrant-client 
+boto3 
+Pillow
+uvicorn
