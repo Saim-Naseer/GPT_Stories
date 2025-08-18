@@ -80,3 +80,6 @@ def get_story(req: Request):
 
     return Response(obj=obj)
     
+@app.get("/ping")
+def ping():
+    return {"status": "ok"}

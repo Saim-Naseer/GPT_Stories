@@ -4,3 +4,4 @@ env
 .env
 *.env.local
 __pycache__/
+*.json
