@@ -28,10 +28,10 @@ from pathlib import Path
 
 def save_image(img, scene_idx):
     out_dir = Path("static")
-    out_dir.mkdir(exist_ok=True)  # Ensure the directory exists
+    out_dir.mkdir(exist_ok=True)  
     out = out_dir / f"scene_{scene_idx}.png"
     img.save(out, format="PNG")
-    return str(out)  # or your full URL
+    return str(out) 
 
 @app.post("/story", response_model=Response)
 def get_story(req: Request):
@@ -70,9 +70,9 @@ def get_story(req: Request):
 
         #Generate and display
         if req.db:
-            images = batch_generate2(prompts,n_prompts) #obj["CharacterDesc"],sc_char,
+            images = batch_generate2(prompts,n_prompts) 
         else:
-            images = batch_generate(prompts,n_prompts,sc_prompts,desc_prompt) #obj["CharacterDesc"],sc_char
+            images = batch_generate(prompts,n_prompts,sc_prompts,desc_prompt) 
 
         print("\n\n",images,"\n\n")
         obj["images"]=images
