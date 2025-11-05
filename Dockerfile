@@ -13,9 +13,14 @@ RUN pip install --upgrade pip \
     && pip install torch==2.3.0+cpu -f https://download.pytorch.org/whl/torch_stable.html \
     && pip install --no-cache-dir --prefer-binary -r requirements.txt
 
-# 2) App code
+# --- Pre-download Hugging Face model here ---
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2').save('/app/all-MiniLM-L6-v2')"
+
+# Then copy the rest of the source code
 COPY . .
 
+# Tell your app to use the local model folder instead of downloading
+ENV MODEL_DIR=/app/all-MiniLM-L6-v2
 ENV PYTHONUNBUFFERED=1
 ENV PORT=8080
 

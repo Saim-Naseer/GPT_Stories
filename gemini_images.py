@@ -40,7 +40,7 @@ qdrant = QdrantClient(
     api_key=os.getenv("QDRANT_API_KEY", None)
 )
 COLLECTION_NAME = os.getenv("QDRANT_COLLECTION", "stories")
-embedder = SentenceTransformer(os.getenv("EMBEDDING_MODEL_NAME", "all-MiniLM-L6-v2"))
+embedder = SentenceTransformer(os.getenv("MODEL_DIR", "all-MiniLM-L6-v2"))
 
 # Ensure collection exists (do not recreate to avoid overwriting)
 existing = [col.name for col in qdrant.get_collections().collections]
